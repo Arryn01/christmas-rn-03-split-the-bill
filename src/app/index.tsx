@@ -81,7 +81,7 @@ export default function Index() {
 
       <View style={styles.row}>
         <AppText variant="heading" color="text">People</AppText>
-        <IconButton title={showAddPerson ? "−" : "+"} onPress={() => setShowAddPerson((prev) => !prev)} />
+        <IconButton title={showAddPerson ? "-" : "+"} onPress={() => setShowAddPerson((prev) => !prev)} />
       </View>
 
       {people.length > 0 && people.map((person, index) => 
