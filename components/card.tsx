@@ -1,17 +1,26 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
+import { AppText } from './app_text';
+import { useTheme } from '@/theme';
 
-export function Card() {
+type CardProps = {
+  onPress?: () => void;
+  children?: React.ReactNode;
+  hasShadow?: boolean;
+}
+
+export function Card({ onPress, children, hasShadow = true }: CardProps) {
+
+  const { colors, spacing, radius, shadow } = useTheme()
+
   return (
-    <View style={styles.container}>
-      <Text>Hello World</Text>
-    </View>
+    <TouchableOpacity onPress={onPress} style={[styles.card, { backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg }, hasShadow && { boxShadow: shadow.card }]}>
+      {children}
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  card: {
+    width: "100%",
+  }
 });
